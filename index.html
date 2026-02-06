@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine's Week</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:#ffeef4;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+h1{color:#e63973;margin-top:30px}
+.subtitle{color:#555;margin-bottom:30px}
+
+.buttons{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+  max-width:760px;
+  margin:0 auto;
+}
+
+.day-btn{
+  padding:15px;
+  border-radius:16px;
+  border:none;
+  background:#ff5c8a;
+  color:white;
+  cursor:pointer;
+}
+
+.day-btn:hover{transform:scale(1.05)}
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.45);
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+}
+
+.modal-content{
+  background:white;
+  padding:30px;
+  border-radius:22px;
+  max-width:560px;
+  font-family:'Pacifico',cursive;
+  font-size:20px;
+  line-height:1.6;
+  animation:pop .4s ease;
+}
+
+@keyframes pop{from{transform:scale(.7)}to{transform:scale(1)}}
+
+.first-word{
+  font-weight:bold;
+  font-size:26px;
+}
+
+.close-btn{
+  margin-top:20px;
+  padding:10px 26px;
+  background:#ff5c8a;
+  color:white;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+.surprise-btn{
+  display:none;
+  margin:40px auto;
+  padding:16px 34px;
+  font-size:18px;
+  border-radius:28px;
+  border:3px solid #ff5c8a;
+  background:transparent;
+  color:#ff5c8a;
+  cursor:pointer;
+}
+
+.polaroid{
+  background:white;
+  padding:15px;
+  width:260px;
+  margin:0 auto;
+  box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+.polaroid img{
+  width:100%;
+  border-radius:6px;
+}
+
+.polaroid p{
+  margin:10px 0 0;
+  font-family:'Pacifico',cursive;
+}
+
+.polaroid small{
+  display:block;
+  margin-top:6px;
+  font-size:14px;
+  opacity:0.7;
+}
+
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:18px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  to{transform:translateY(-110vh)}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Happy Valentine's Week Anu! 💌</h1>
+<p class="subtitle">
+Come back at 11 each day to find a new letter unlocked!<br>
+One day, one letter and my feelings coming to you 💕
+</p>
+
+<div class="buttons">
+  <button class="day-btn" data-day="1">🌹 Rose Day</button>
+  <button class="day-btn" data-day="2">💍 Propose Day</button>
+  <button class="day-btn" data-day="3">🍫 Chocolate Day</button>
+  <button class="day-btn" data-day="4">🧸 Teddy Day</button>
+  <button class="day-btn" data-day="5">🤞 Promise Day</button>
+  <button class="day-btn" data-day="6">🤗 Hug Day</button>
+  <button class="day-btn" data-day="7">❤️ Valentine’s Day</button>
+</div>
+
+<button id="surpriseBtn" class="surprise-btn">🎁 Surprise</button>
+
+<!-- Letter Popup -->
+<div class="modal" id="letterModal">
+  <div class="modal-content">
+    <div id="letterText"></div>
+    <button class="close-btn" onclick="closeLetter()">Close</button>
+  </div>
+</div>
+
+<!-- Surprise Popup -->
+<div class="modal" id="surpriseModal">
+  <div class="modal-content">
+    <div class="polaroid">
+      <img src="surprise.jpg">
+      <p>You are my forever home. Love you! 💖</p>
+      <small>(Now read the first word of each day's letter)</small>
+    </div>
+    <button class="close-btn" onclick="closeSurprise()">Close</button>
+  </div>
+</div>
+
+<script>
+const letters={
+1:'<span class="first-word">You</span> make my life brighter just by being in it. Loving you feels natural and easy, and every day with you feels special. 🌹 Happy Rose Day',
+2:'<span class="first-word">Are</span> the person I choose, today and always. Through every smile and every challenge, I want you by my side. 💍 Happy Propose Day',
+3:'<span class="first-word">My</span> happiest moments are the ones I share with you. You bring sweetness into my life in ways I never expected. 🍫 Happy Chocolate Day',
+4:'<span class="first-word">Forever</span> feels less scary and more beautiful when I think of it with you. You make me feel safe, loved, and understood. 🧸 Happy Teddy Day',
+5:'<span class="first-word">Home</span> is wherever you are. I promise to support you, care for you, and love you with my whole heart, always. 🤞 Happy Promise Day',
+6:'<span class="first-word">Love</span> is what I feel every time you hold me close. Your presence comforts me more than words ever could. 🤗 Happy Hug Day',
+7:'<span class="first-word">You</span> mean more to me than I can ever fully explain. Thank you for loving me the way you do. ❤️ Happy Valentine’s Day'
+};
+
+document.querySelectorAll('.day-btn').forEach(btn=>{
+  btn.onclick=()=>{
+    document.getElementById('letterText').innerHTML=letters[btn.dataset.day];
+    document.getElementById('letterModal').style.display='flex';
+    if(btn.dataset.day==="7"){
+      document.getElementById('surpriseBtn').style.display='block';
+    }
+  }
+});
+
+function closeLetter(){
+  document.getElementById('letterModal').style.display='none';
+}
+
+document.getElementById('surpriseBtn').onclick=()=>{
+  document.getElementById('surpriseModal').style.display='flex';
+}
+
+function closeSurprise(){
+  document.getElementById('surpriseModal').style.display='none';
+}
+
+// floating hearts
+setInterval(()=>{
+  const h=document.createElement('div');
+  h.className='heart';
+  h.innerText='💗';
+  h.style.left=Math.random()*100+'vw';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
