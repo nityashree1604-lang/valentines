@@ -2,125 +2,134 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Valentine's Week</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine's Week 💖</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
 
 <style>
-body{
-  margin:0;
-  font-family:'Poppins',sans-serif;
-  background:#ffeef4;
-  text-align:center;
-  overflow-x:hidden;
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #ffeef4;
+  overflow-x: hidden;
 }
 
-h1{color:#e63973;margin-top:30px}
-.subtitle{color:#555;margin-bottom:30px}
-
-.buttons{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:20px;
-  max-width:760px;
-  margin:0 auto;
+h1 {
+  color: #e63973;
+  text-align: center;
+  margin-top: 30px;
 }
 
-.day-btn{
-  padding:15px;
-  border-radius:16px;
-  border:none;
-  background:#ff5c8a;
-  color:white;
-  cursor:pointer;
+.subtitle {
+  text-align: center;
+  font-size: 14px;
+  color: #444;
+  padding: 0 20px;
 }
 
-.day-btn:hover{transform:scale(1.05)}
-
-.modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.45);
-  justify-content:center;
-  align-items:center;
-  z-index:10;
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 20px;
 }
 
-.modal-content{
-  background:white;
-  padding:30px;
-  border-radius:22px;
-  max-width:560px;
-  font-family:'Pacifico',cursive;
-  font-size:20px;
-  line-height:1.6;
-  animation:pop .4s ease;
+@media (max-width: 600px) {
+  .buttons {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .buttons .row2 {
+    grid-column: span 4;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+  }
 }
 
-@keyframes pop{from{transform:scale(.7)}to{transform:scale(1)}}
-
-.first-word{
-  font-weight:bold;
-  font-size:26px;
+.btn {
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  font-size: 12px;
+  cursor: pointer;
+  background: #ff6b9d;
+  color: white;
 }
 
-.close-btn{
-  margin-top:20px;
-  padding:10px 26px;
-  background:#ff5c8a;
-  color:white;
-  border:none;
-  border-radius:20px;
-  cursor:pointer;
+.btn.locked {
+  background: #f3b3c7;
+  cursor: not-allowed;
 }
 
-.surprise-btn{
-  display:none;
-  margin:40px auto;
-  padding:16px 34px;
-  font-size:18px;
-  border-radius:28px;
-  border:3px solid #ff5c8a;
-  background:transparent;
-  color:#ff5c8a;
-  cursor:pointer;
+#surpriseBtn {
+  display: none;
+  margin: 10px auto 30px;
+  padding: 14px 28px;
+  border-radius: 16px;
+  border: 2px solid #ff6b9d;
+  background: transparent;
+  color: #ff6b9d;
+  font-size: 16px;
 }
 
-.polaroid{
-  background:white;
-  padding:15px;
-  width:260px;
-  margin:0 auto;
-  box-shadow:0 10px 25px rgba(0,0,0,.2);
+/* Popup */
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
 }
 
-.polaroid img{
-  width:100%;
-  border-radius:6px;
+.popup-content {
+  background: white;
+  border-radius: 18px;
+  padding: 22px;
+  max-width: 90%;
+  text-align: center;
 }
 
-.polaroid p{
-  margin:10px 0 0;
-  font-family:'Pacifico',cursive;
+.letter {
+  font-family: 'Dancing Script', cursive;
+  font-size: 20px;
 }
 
-.polaroid small{
-  display:block;
-  margin-top:6px;
-  font-size:14px;
-  opacity:0.7;
+.letter span.first {
+  font-size: 28px;
+  font-weight: 700;
 }
 
-.heart{
-  position:fixed;
-  bottom:-20px;
-  font-size:18px;
-  animation:float 6s linear infinite;
+.close {
+  margin-top: 15px;
+  padding: 8px 18px;
+  border-radius: 12px;
+  border: none;
+  background: #ff6b9d;
+  color: white;
 }
 
-@keyframes float{
-  to{transform:translateY(-110vh)}
+img {
+  max-width: 100%;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+
+/* Hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-110vh); }
 }
 </style>
 </head>
@@ -129,84 +138,96 @@ h1{color:#e63973;margin-top:30px}
 
 <h1>Happy Valentine's Week Anu! 💌</h1>
 <p class="subtitle">
-Come back at 11 each day to find a new letter unlocked!<br>
+Come back at 11 each day to find a new letter unlocked!  
 One day, one letter and my feelings coming to you 💕
 </p>
 
 <div class="buttons">
-  <button class="day-btn" data-day="1">🌹 Rose Day</button>
-  <button class="day-btn" data-day="2">💍 Propose Day</button>
-  <button class="day-btn" data-day="3">🍫 Chocolate Day</button>
-  <button class="day-btn" data-day="4">🧸 Teddy Day</button>
-  <button class="day-btn" data-day="5">🤞 Promise Day</button>
-  <button class="day-btn" data-day="6">🤗 Hug Day</button>
-  <button class="day-btn" data-day="7">❤️ Valentine’s Day</button>
-</div>
+  <button class="btn" id="day1">🌹 Day 1</button>
+  <button class="btn" id="day2">💍 Day 2</button>
+  <button class="btn" id="day3">🍫 Day 3</button>
+  <button class="btn" id="day4">🧸 Day 4</button>
 
-<button id="surpriseBtn" class="surprise-btn">🎁 Surprise</button>
-
-<!-- Letter Popup -->
-<div class="modal" id="letterModal">
-  <div class="modal-content">
-    <div id="letterText"></div>
-    <button class="close-btn" onclick="closeLetter()">Close</button>
+  <div class="row2">
+    <button class="btn" id="day5">🤞 Day 5</button>
+    <button class="btn" id="day6">🤗 Day 6</button>
+    <button class="btn" id="day7">❤️ Day 7</button>
   </div>
 </div>
 
-<!-- Surprise Popup -->
-<div class="modal" id="surpriseModal">
-  <div class="modal-content">
-    <div class="polaroid">
-      <img src="surprise.jpg">
-      <p>You are my forever home. Love you! 💖</p>
-      <small>(Now read the first word of each day's letter)</small>
-    </div>
-    <button class="close-btn" onclick="closeSurprise()">Close</button>
+<button id="surpriseBtn" onclick="openSurprise()">🎁 Surprise</button>
+
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <div id="popupText"></div>
+    <button class="close" onclick="closePopup()">Close</button>
   </div>
 </div>
 
 <script>
-const letters={
-1:'<span class="first-word">You</span> make my life brighter just by being in it. Loving you feels natural and easy, and every day with you feels special. 🌹 Happy Rose Day',
-2:'<span class="first-word">Are</span> the person I choose, today and always. Through every smile and every challenge, I want you by my side. 💍 Happy Propose Day',
-3:'<span class="first-word">My</span> happiest moments are the ones I share with you. You bring sweetness into my life in ways I never expected. 🍫 Happy Chocolate Day',
-4:'<span class="first-word">Forever</span> feels less scary and more beautiful when I think of it with you. You make me feel safe, loved, and understood. 🧸 Happy Teddy Day',
-5:'<span class="first-word">Home</span> is wherever you are. I promise to support you, care for you, and love you with my whole heart, always. 🤞 Happy Promise Day',
-6:'<span class="first-word">Love</span> is what I feel every time you hold me close. Your presence comforts me more than words ever could. 🤗 Happy Hug Day',
-7:'<span class="first-word">You</span> mean more to me than I can ever fully explain. Thank you for loving me the way you do. ❤️ Happy Valentine’s Day'
+const letters = {
+  day1: "<p class='letter'><span class='first'>You</span> make my life brighter just by being in it 🌹 Happy Rose Day!</p>",
+  day2: "<p class='letter'><span class='first'>Are</span> the person I choose, today and always 💍 Happy Propose Day!</p>",
+  day3: "<p class='letter'><span class='first'>My</span> happiest moments are the ones I share with you 🍫 Happy Chocolate Day!</p>",
+  day4: "<p class='letter'><span class='first'>Forever</span> feels safer when I imagine it with you 🧸 Happy Teddy Day!</p>",
+  day5: "<p class='letter'><span class='first'>Home</span> is wherever you are 🤞 Happy Promise Day!</p>",
+  day6: "<p class='letter'><span class='first'>Love</span> is what I feel every time you hold me 🤗 Happy Hug Day!</p>",
+  day7: "<p class='letter'><span class='first'>You</span> mean more to me than I can ever explain ❤️ Happy Valentine’s Day!</p>"
 };
 
-document.querySelectorAll('.day-btn').forEach(btn=>{
-  btn.onclick=()=>{
-    document.getElementById('letterText').innerHTML=letters[btn.dataset.day];
-    document.getElementById('letterModal').style.display='flex';
-    if(btn.dataset.day==="7"){
-      document.getElementById('surpriseBtn').style.display='block';
-    }
+const unlockTimes = {
+  day1: new Date("2026-02-07T11:00:00"),
+  day2: new Date("2026-02-08T11:00:00"),
+  day3: new Date("2026-02-09T11:00:00"),
+  day4: new Date("2026-02-10T11:00:00"),
+  day5: new Date("2026-02-11T11:00:00"),
+  day6: new Date("2026-02-12T11:00:00"),
+  day7: new Date("2026-02-13T11:00:00")
+};
+
+let openedDays = 0;
+
+Object.keys(letters).forEach(day => {
+  const btn = document.getElementById(day);
+  if (new Date() < unlockTimes[day]) {
+    btn.classList.add("locked");
+  } else {
+    btn.onclick = () => openLetter(day);
   }
 });
 
-function closeLetter(){
-  document.getElementById('letterModal').style.display='none';
+function openLetter(day) {
+  document.getElementById("popupText").innerHTML = letters[day];
+  document.getElementById("popup").style.display = "flex";
+  openedDays++;
+  if (openedDays === 7) {
+    document.getElementById("surpriseBtn").style.display = "block";
+  }
 }
 
-document.getElementById('surpriseBtn').onclick=()=>{
-  document.getElementById('surpriseModal').style.display='flex';
+function openSurprise() {
+  document.getElementById("popupText").innerHTML = `
+    <img src="us.jpg">
+    <p class="letter">
+      You are my forever home. Love you! 💖<br>
+      <small>(Now read the first word of each day's letter)</small>
+    </p>`;
+  document.getElementById("popup").style.display = "flex";
 }
 
-function closeSurprise(){
-  document.getElementById('surpriseModal').style.display='none';
+function closePopup() {
+  document.getElementById("popup").style.display = "none";
 }
 
-// floating hearts
-setInterval(()=>{
-  const h=document.createElement('div');
-  h.className='heart';
-  h.innerText='💗';
-  h.style.left=Math.random()*100+'vw';
+/* Hearts */
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerText = "💖";
+  h.style.left = Math.random() * 100 + "vw";
   document.body.appendChild(h);
-  setTimeout(()=>h.remove(),6000);
-},500);
+  setTimeout(() => h.remove(), 6000);
+}, 500);
 </script>
 
 </body>
